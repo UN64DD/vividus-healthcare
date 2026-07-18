@@ -1,0 +1,57 @@
+import { getAppointmentByRef } from "@/actions/appointments";
+import AppointmentDetailClient from "@/components/AppointmentDetailClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function AppointmentDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ reference: string }>;
+  searchParams: Promise<{ phone?: string }>;
+}) {
+  const { reference } = await params;
+  const { phone } = await searchParams;
+
+  if (!phone) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-16 text-center">
+        <div className="card p-8">
+          <h1 className="text-xl font-semibold text-gray-900 mb-2">Phone Required</h1>
+          <p className="text-gray-600">Please provide your phone number to view your appointment.</p>
+        </div>
+      </div>
+    );
+  }
+
+  let appointment = null;
+  try {
+    appointment = await getAppointmentByRef(reference, phone);
+  } catch {
+    // Database not available
+  }
+
+  if (!appointment) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-16 text-center">
+        <div className="card p-8">
+          <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </div>
+          <h1 className="text-xl font-semibold text-gray-900 mb-2">Not Found</h1>
+          <p className="text-gray-600 mb-6">Appointment not found. Please check your reference and phone number.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <AppointmentDetailClient
+      appointment={JSON.parse(JSON.stringify(appointment))}
+      bookingRef={reference}
+      phone={phone}
+    />
+  );
+}
