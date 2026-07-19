@@ -1,11 +1,11 @@
 # Vividus Health Care — Appointment Reservation System
 
-A lightweight appointment reservation system built with Next.js Server Actions, PostgreSQL, and Prisma.
+A lightweight appointment reservation system built with Next.js Server Actions, SQLite, and Prisma.
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router)
-- **Database:** PostgreSQL with Prisma 7
+- **Database:** SQLite with Prisma 7 (via `@prisma/adapter-better-sqlite3`)
 - **Styling:** Tailwind CSS 4
 - **Auth:** Cookie-based admin session with bcryptjs
 
@@ -39,7 +39,6 @@ Appointment statuses: `PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`
 ### Prerequisites
 
 - Node.js 18+
-- PostgreSQL running locally or remote
 
 ### Setup
 
@@ -47,10 +46,10 @@ Appointment statuses: `PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`
 # Install dependencies
 npm install
 
-# Configure your database connection
-# Edit .env and set DATABASE_URL
+# Generate Prisma client
+npx prisma generate
 
-# Push schema to database
+# Create the SQLite database and push schema
 npx prisma db push
 
 # Seed default data (admin user, services, settings)
@@ -60,7 +59,7 @@ npm run db:seed
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3306).
 
 ### Default Admin Credentials
 
@@ -115,11 +114,11 @@ src/
 | `npm run dev` | Start development server |
 | `npm run build` | Production build |
 | `npm run lint` | Run ESLint |
+| `npx prisma generate` | Regenerate Prisma client |
 | `npx prisma db push` | Push schema changes to database |
 | `npm run db:seed` | Seed database with defaults |
 | `npm run db:reset` | Reset and re-seed database |
 
 ## Deployment
 
-Set the `DATABASE_URL` environment variable to your PostgreSQL connection string and deploy to any Next.js-compatible platform (Vercel, Railway, etc.).
-# vividus-healthcare
+The SQLite database file (`dev.db`) is created in the project root. For production, consider switching to a hosted database (PostgreSQL, MySQL) by updating the Prisma schema provider and adapter.

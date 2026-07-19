@@ -74,7 +74,7 @@ export default async function AdminDashboard() {
             </svg>
             <div>
               <p className="text-sm font-medium text-amber-800">Database not connected</p>
-              <p className="text-xs text-amber-600">Make sure PostgreSQL is running and DATABASE_URL is configured correctly in .env</p>
+              <p className="text-xs text-amber-600">Make sure the database file exists. Run <code>npx prisma db push</code> and <code>npm run db:seed</code> to initialize.</p>
             </div>
           </div>
         </div>
