@@ -74,7 +74,7 @@ export default async function AdminDashboard() {
             </svg>
             <div>
               <p className="text-sm font-medium text-amber-800">Database not connected</p>
-              <p className="text-xs text-amber-600">Make sure the database file exists. Run <code>npx prisma db push</code> and <code>npm run db:seed</code> to initialize.</p>
+              <p className="text-xs text-amber-600">Check that <code>DATABASE_URL</code> and <code>AUTH_TOKEN</code> environment variables are set correctly in your Vercel project settings.</p>
             </div>
           </div>
         </div>
