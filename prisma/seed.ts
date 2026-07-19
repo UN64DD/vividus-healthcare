@@ -1,8 +1,12 @@
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import "dotenv/config";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { PrismaClient } from "../src/generated/prisma/client";
 import bcryptjs from "bcryptjs";
 
-const adapter = new PrismaBetterSqlite3({ url: "dev.db" });
+const adapter = new PrismaLibSql({
+  url: process.env.DATABASE_URL!,
+  authToken: process.env.AUTH_TOKEN,
+});
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
