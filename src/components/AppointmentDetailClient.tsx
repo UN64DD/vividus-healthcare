@@ -32,14 +32,31 @@ function formatTime(time: string) {
   return `${h % 12 || 12}:${m.toString().padStart(2, "0")} ${period}`;
 }
 
+function generateTimeSlots(open: string, close: string, duration: number) {
+  const slots: string[] = [];
+  const [oH, oM] = open.split(":").map(Number);
+  const [cH, cM] = close.split(":").map(Number);
+  let current = oH * 60 + oM;
+  const end = cH * 60 + cM;
+  while (current + duration <= end) {
+    const h = Math.floor(current / 60);
+    const m = current % 60;
+    slots.push(`${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`);
+    current += 30;
+  }
+  return slots;
+}
+
 export default function AppointmentDetailClient({
   appointment: initial,
   bookingRef,
   phone,
+  clinicHours,
 }: {
   appointment: Appointment;
   bookingRef: string;
   phone: string;
+  clinicHours?: Record<string, { open: string; close: string; isOpen: boolean }>;
 }) {
   const router = useRouter();
   const [appointment, setAppointment] = useState(initial);
@@ -183,21 +200,45 @@ export default function AppointmentDetailClient({
             />
             {newDate && (
               <div className="grid grid-cols-3 gap-2">
-                {["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-                  "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00"].map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setNewTime(slot)}
-                    className={`px-2 py-1.5 text-xs rounded-lg border transition-colors ${
-                      newTime === slot
-                        ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                        : "border-gray-200 hover:border-gray-300"
-                    }`}
-                  >
-                    {formatTime(slot)}
-                  </button>
-                ))}
+                {(() => {
+                  const dayOfWeek = new Date(newDate + "T00:00:00")
+                    .toLocaleDateString("en-US", { weekday: "long" })
+                    .toLowerCase();
+                  const dayHours = clinicHours?.[dayOfWeek];
+                  if (!dayHours?.isOpen) {
+                    return (
+                      <p className="col-span-3 text-sm text-gray-500">
+                        Clinic is closed on this day
+                      </p>
+                    );
+                  }
+                  const slots = generateTimeSlots(
+                    dayHours.open,
+                    dayHours.close,
+                    appointment.service.duration
+                  );
+                  if (slots.length === 0) {
+                    return (
+                      <p className="col-span-3 text-sm text-gray-500">
+                        No available time slots for this day
+                      </p>
+                    );
+                  }
+                  return slots.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setNewTime(slot)}
+                      className={`px-2 py-1.5 text-xs rounded-lg border transition-colors ${
+                        newTime === slot
+                          ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                    >
+                      {formatTime(slot)}
+                    </button>
+                  ));
+                })()}
               </div>
             )}
             <div className="flex gap-3">

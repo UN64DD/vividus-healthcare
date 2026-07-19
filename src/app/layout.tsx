@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -15,8 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vividus Health Care",
-  description: "Book your healthcare appointment online",
+  title: "Vividus Healthcare | Professional Foot Care",
+  description:
+    "Experience premium foot healthcare at Vividus Healthcare. Professional podiatric services, easy online booking, and compassionate care for your wellbeing.",
+  keywords: ["podiatry", "foot care", "healthcare", "clinic", "appointment"],
 };
 
 export default function RootLayout({
@@ -25,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full`}>
+      <body className="min-h-full flex flex-col antialiased bg-background text-foreground">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

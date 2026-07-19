@@ -111,7 +111,6 @@ export default function ServicesPageClient({
   initialServices: Service[];
 }) {
   const router = useRouter();
-  const [services] = useState(initialServices);
   const [editing, setEditing] = useState<Service | null>(null);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<FormData>({
@@ -123,34 +122,46 @@ export default function ServicesPageClient({
 
   const handleCreate = async () => {
     if (!form.name) return;
-    await createService({
-      name: form.name,
-      description: form.description || undefined,
-      duration: form.duration,
-      price: form.price ? parseFloat(form.price) : undefined,
-    });
-    setCreating(false);
-    setForm({ name: "", description: "", duration: 30, price: "" });
-    router.refresh();
+    try {
+      await createService({
+        name: form.name,
+        description: form.description || undefined,
+        duration: form.duration,
+        price: form.price ? parseFloat(form.price) : undefined,
+      });
+      setCreating(false);
+      setForm({ name: "", description: "", duration: 30, price: "" });
+      router.refresh();
+    } catch {
+      alert("Failed to create service. Please try again.");
+    }
   };
 
   const handleUpdate = async () => {
     if (!editing) return;
-    await updateService(editing.id, {
-      name: editing.name,
-      description: editing.description || undefined,
-      duration: editing.duration,
-      price: editing.price ?? undefined,
-      isActive: editing.isActive,
-    });
-    setEditing(null);
-    router.refresh();
+    try {
+      await updateService(editing.id, {
+        name: editing.name,
+        description: editing.description || undefined,
+        duration: editing.duration,
+        price: editing.price ?? undefined,
+        isActive: editing.isActive,
+      });
+      setEditing(null);
+      router.refresh();
+    } catch {
+      alert("Failed to update service. Please try again.");
+    }
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this service?")) return;
-    await deleteService(id);
-    router.refresh();
+    try {
+      await deleteService(id);
+      router.refresh();
+    } catch {
+      alert("Failed to delete service. Please try again.");
+    }
   };
 
   return (
@@ -178,7 +189,7 @@ export default function ServicesPageClient({
       )}
 
       <div className="space-y-3">
-        {services.map((service) => (
+        {initialServices.map((service) => (
           <div key={service.id} className="card p-4">
             {editing?.id === service.id ? (
               <ServiceForm

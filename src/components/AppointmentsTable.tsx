@@ -60,8 +60,12 @@ export default function AppointmentsTable({
   };
 
   const handleStatusChange = async (id: string, newStatus: string) => {
-    await updateAppointmentStatus(id, newStatus as "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED");
-    router.refresh();
+    try {
+      await updateAppointmentStatus(id, newStatus as "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED");
+      router.refresh();
+    } catch {
+      alert("Failed to update appointment status. Please try again.");
+    }
   };
 
   return (

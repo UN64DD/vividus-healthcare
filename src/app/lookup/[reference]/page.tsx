@@ -1,4 +1,5 @@
 import { getAppointmentByRef } from "@/actions/appointments";
+import { getSettings } from "@/actions/settings";
 import AppointmentDetailClient from "@/components/AppointmentDetailClient";
 
 export const dynamic = "force-dynamic";
@@ -47,11 +48,17 @@ export default async function AppointmentDetailPage({
     );
   }
 
+  const settings = await getSettings();
+  const clinicHours = settings.clinic_hours
+    ? JSON.parse(settings.clinic_hours)
+    : {};
+
   return (
     <AppointmentDetailClient
       appointment={JSON.parse(JSON.stringify(appointment))}
       bookingRef={reference}
       phone={phone}
+      clinicHours={clinicHours}
     />
   );
 }

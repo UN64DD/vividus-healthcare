@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { getSession } from "@/actions/auth";
 import Sidebar from "@/components/Sidebar";
 import AdminHeader from "@/components/AdminHeader";
@@ -8,10 +7,19 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getSession();
+  let session = null;
+  try {
+    session = await getSession();
+  } catch {
+    session = null;
+  }
 
   if (!session) {
-    redirect("/admin/login");
+    return (
+      <div className="flex-1 flex flex-col min-w-0">
+        {children}
+      </div>
+    );
   }
 
   return (

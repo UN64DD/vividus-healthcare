@@ -8,8 +8,13 @@ export default function LoginPage() {
     "use server";
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
-    const result = await login(email, password);
-    if (result.error) {
+    let result;
+    try {
+      result = await login(email, password);
+    } catch {
+      redirect("/admin/login?error=1");
+    }
+    if (result!.error) {
       redirect("/admin/login?error=1");
     }
     redirect("/admin");

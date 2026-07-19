@@ -1,12 +1,16 @@
+import Link from "next/link";
 import { getDashboardStats } from "@/actions/appointments";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
   let stats;
+  let dbError = false;
   try {
     stats = await getDashboardStats();
+    dbError = stats.dbConnected === false;
   } catch {
+    dbError = true;
     stats = {
       totalAppointments: 0,
       todayAppointments: 0,
@@ -62,6 +66,20 @@ export default async function AdminDashboard() {
     <div>
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Dashboard</h1>
 
+      {dbError && (
+        <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <div className="flex items-center gap-2">
+            <svg className="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div>
+              <p className="text-sm font-medium text-amber-800">Database not connected</p>
+              <p className="text-xs text-amber-600">Make sure PostgreSQL is running and DATABASE_URL is configured correctly in .env</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {cards.map((card) => (
           <div key={card.label} className="card p-5">
@@ -81,18 +99,18 @@ export default async function AdminDashboard() {
       <div className="mt-8 card p-6">
         <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
         <div className="flex flex-wrap gap-3">
-          <a href="/admin/appointments" className="btn-primary">
+          <Link href="/admin/appointments" className="btn-primary">
             View Appointments
-          </a>
-          <a href="/admin/patients" className="btn-secondary">
+          </Link>
+          <Link href="/admin/patients" className="btn-secondary">
             Manage Patients
-          </a>
-          <a href="/admin/services" className="btn-secondary">
+          </Link>
+          <Link href="/admin/services" className="btn-secondary">
             Manage Services
-          </a>
-          <a href="/admin/schedule" className="btn-secondary">
+          </Link>
+          <Link href="/admin/schedule" className="btn-secondary">
             Clinic Schedule
-          </a>
+          </Link>
         </div>
       </div>
     </div>

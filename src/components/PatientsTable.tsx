@@ -40,22 +40,30 @@ export default function PatientsTable({
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this patient? This will also delete all their appointments.")) return;
-    await deletePatient(id);
-    router.refresh();
+    try {
+      await deletePatient(id);
+      router.refresh();
+    } catch {
+      alert("Failed to delete patient. Please try again.");
+    }
   };
 
   const handleSave = async () => {
     if (!editing) return;
-    await updatePatient(editing.id, {
-      firstName: editing.firstName,
-      lastName: editing.lastName,
-      email: editing.email || undefined,
-      phone: editing.phone,
-      address: editing.address || undefined,
-      notes: editing.notes || undefined,
-    });
-    setEditing(null);
-    router.refresh();
+    try {
+      await updatePatient(editing.id, {
+        firstName: editing.firstName,
+        lastName: editing.lastName,
+        email: editing.email || undefined,
+        phone: editing.phone,
+        address: editing.address || undefined,
+        notes: editing.notes || undefined,
+      });
+      setEditing(null);
+      router.refresh();
+    } catch {
+      alert("Failed to save patient. Please try again.");
+    }
   };
 
   return (

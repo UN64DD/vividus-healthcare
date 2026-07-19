@@ -7,8 +7,11 @@ export default function AdminHeader({ user }: { user: { name: string; email: str
   const router = useRouter();
 
   const handleLogout = async () => {
-    await logout();
-    router.push("/admin/login");
+    try {
+      await logout();
+    } finally {
+      router.push("/admin/login");
+    }
   };
 
   return (

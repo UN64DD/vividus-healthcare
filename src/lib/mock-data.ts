@@ -1,0 +1,75 @@
+export const MOCK_SERVICES = [
+  {
+    id: "general-consultation",
+    name: "General Consultation",
+    description: "Comprehensive health evaluation and consultation",
+    duration: 30,
+    price: 75,
+    isActive: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "annual-physical-exam",
+    name: "Annual Physical Exam",
+    description: "Complete annual health screening",
+    duration: 60,
+    price: 150,
+    isActive: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "follow-up-visit",
+    name: "Follow-Up Visit",
+    description: "Follow-up consultation for ongoing treatment",
+    duration: 20,
+    price: 50,
+    isActive: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "vaccination",
+    name: "Vaccination",
+    description: "Routine immunization and vaccine administration",
+    duration: 15,
+    price: 35,
+    isActive: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: "lab-work-review",
+    name: "Lab Work Review",
+    description: "Review and discussion of laboratory results",
+    duration: 20,
+    price: 45,
+    isActive: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+];
+
+export const MOCK_SETTINGS: Record<string, string> = {
+  clinic_name: "Vividus Health Care",
+  clinic_phone: "(555) 123-4567",
+  clinic_email: "info@vividus.com",
+  clinic_address: "123 Health Avenue, Medical City, MC 12345",
+  clinic_hours: JSON.stringify({
+    monday: { open: "08:00", close: "17:00", isOpen: true },
+    tuesday: { open: "08:00", close: "17:00", isOpen: true },
+    wednesday: { open: "08:00", close: "17:00", isOpen: true },
+    thursday: { open: "08:00", close: "17:00", isOpen: true },
+    friday: { open: "08:00", close: "16:00", isOpen: true },
+    saturday: { open: "09:00", close: "13:00", isOpen: true },
+    sunday: { open: "00:00", close: "00:00", isOpen: false },
+  }),
+};
+
+export const MOCK_USER = {
+  id: "mock-admin",
+  name: "Admin",
+  email: "admin@vividus.com",
+  role: "admin",
+};
