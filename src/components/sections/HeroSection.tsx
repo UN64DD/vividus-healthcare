@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function HeroSection() {
@@ -99,30 +100,16 @@ export default function HeroSection() {
           >
             <div className="relative w-full aspect-square max-w-lg mx-auto">
               <div className="absolute inset-8 bg-gradient-to-br from-white/10 to-white/5 rounded-3xl backdrop-blur-sm border border-white/10 rotate-6" />
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-accent/20 rounded-3xl flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-24 h-24 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
-                    <svg
-                      className="w-12 h-12 text-white"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"
-                      />
-                    </svg>
-                  </div>
-                  <h3 className="text-white font-bold text-xl mb-2">
-                    Compassionate Care
-                  </h3>
-                  <p className="text-white/60 text-sm">
-                    Your comfort and wellbeing are our top priority
-                  </p>
-                </div>
+              <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/10">
+                <Image
+                  src="https://images.pexels.com/photos/7579831/pexels-photo-7579831.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop"
+                  alt="Nurse assisting patient to walk"
+                  fill
+                  className="object-cover"
+                  unoptimized
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-green-deep/40 to-transparent" />
               </div>
             </div>
           </motion.div>
