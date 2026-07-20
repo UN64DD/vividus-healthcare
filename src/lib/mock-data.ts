@@ -52,10 +52,10 @@ export const MOCK_SERVICES = [
 ];
 
 export const MOCK_SETTINGS: Record<string, string> = {
-  clinic_name: "Vividus Health Care",
-  clinic_phone: "(555) 123-4567",
-  clinic_email: "info@vividus.com",
-  clinic_address: "123 Health Avenue, Medical City, MC 12345",
+  clinic_name: "Vividus Wellness",
+  clinic_phone: "+60 11-1062 2828",
+  clinic_email: "vividuscustomerservice@gmail.com",
+  clinic_address: "6-0, Lorong Batu Nilam 3b, Bandar Bukit Tinggi 1, 41200 Klang, Selangor",
   clinic_hours: JSON.stringify({
     monday: { open: "08:00", close: "17:00", isOpen: true },
     tuesday: { open: "08:00", close: "17:00", isOpen: true },

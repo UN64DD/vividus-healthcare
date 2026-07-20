@@ -57,7 +57,7 @@ export default function LookupPage() {
               setPhone(e.target.value);
               setError("");
             }}
-            placeholder="(555) 123-4567"
+            placeholder="+60 11-1062 2828"
             className="input-field"
           />
         </div>

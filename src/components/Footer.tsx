@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getSettings } from "@/actions/settings";
 
 export default async function Footer() {
@@ -9,35 +10,34 @@ export default async function Footer() {
     // Settings not available yet
   }
 
-  const clinicName = settings.clinic_name || "Vividus Healthcare";
-  const clinicPhone = settings.clinic_phone || "(555) 123-4567";
-  const clinicEmail = settings.clinic_email || "info@vividus.com";
-  const clinicAddress = settings.clinic_address || "123 Health Avenue, Medical City, MC 12345";
+  const clinicName = settings.clinic_name || "Vividus Wellness";
+  const clinicPhone = settings.clinic_phone || "+60 11-1062 2828";
+  const clinicEmail = settings.clinic_email || "vividuscustomerservice@gmail.com";
+  const clinicAddress = settings.clinic_address || "6-0, Lorong Batu Nilam 3b, Bandar Bukit Tinggi 1, 41200 Klang, Selangor";
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer className="text-gray-300" style={{ background: 'linear-gradient(180deg, #1a3a0f 0%, #2d5016 100%)' }}>
       <div className="container-custom py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+          <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-base">V</span>
-              </div>
-              <div>
-                <span className="font-bold text-white text-lg">Vividus</span>
-                <span className="font-light text-lg text-gray-400 ml-1">
-                  Healthcare
-                </span>
-              </div>
+              <Image
+                src="/images/vividus-logo.jpg"
+                alt="Vividus Wellness"
+                width={140}
+                height={40}
+                className="h-10 w-auto brightness-0 invert"
+              />
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-xs">
-              Premium foot healthcare delivered with compassion, expertise, and
-              commitment to your wellbeing.
+            <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-sm">
+              Not a product. A recovery system. The Vividus Structural Rebuild
+              System (VSRS) rebuilds how your body moves &mdash; not just in the
+              clinic, but long after you leave it.
             </p>
             <div className="flex items-center gap-3">
               <a
                 href="#"
-                className="w-9 h-9 bg-gray-800 hover:bg-primary rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-green-deep/50 hover:bg-lime-accent/30 rounded-lg flex items-center justify-center text-gray-400 hover:text-lime-accent transition-all duration-200"
                 aria-label="Facebook"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -46,7 +46,7 @@ export default async function Footer() {
               </a>
               <a
                 href="#"
-                className="w-9 h-9 bg-gray-800 hover:bg-primary rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-green-deep/50 hover:bg-lime-accent/30 rounded-lg flex items-center justify-center text-gray-400 hover:text-lime-accent transition-all duration-200"
                 aria-label="Instagram"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -55,7 +55,7 @@ export default async function Footer() {
               </a>
               <a
                 href="#"
-                className="w-9 h-9 bg-gray-800 hover:bg-primary rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-green-deep/50 hover:bg-lime-accent/30 rounded-lg flex items-center justify-center text-gray-400 hover:text-lime-accent transition-all duration-200"
                 aria-label="Twitter"
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-6">
+            <h3 className="text-lime-accent font-semibold text-sm uppercase tracking-wider mb-6">
               Quick Links
             </h3>
             <ul className="space-y-3">
@@ -80,18 +80,18 @@ export default async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#about"
+                  href="/#approach"
                   className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
                 >
-                  About Us
+                  Our Approach
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#services"
+                  href="/#journey"
                   className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
                 >
-                  Services
+                  Patient Journey
                 </Link>
               </li>
               <li>
@@ -114,7 +114,7 @@ export default async function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-6">
+            <h3 className="text-lime-accent font-semibold text-sm uppercase tracking-wider mb-6">
               Services
             </h3>
             <ul className="space-y-3">
@@ -147,7 +147,7 @@ export default async function Footer() {
                   href="/#services"
                   className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
                 >
-                  Nail &amp; Skin Care
+                  Custom Orthotics
                 </Link>
               </li>
               <li>
@@ -155,21 +155,21 @@ export default async function Footer() {
                   href="/book"
                   className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
                 >
-                  Book Appointment
+                  Book Assessment
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-6">
+            <h3 className="text-lime-accent font-semibold text-sm uppercase tracking-wider mb-6">
               Contact
             </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 bg-green-deep/50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg
-                    className="w-4 h-4 text-gray-400"
+                    className="w-4 h-4 text-lime-accent/70"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -191,9 +191,9 @@ export default async function Footer() {
                 <p className="text-sm text-gray-400">{clinicAddress}</p>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 bg-green-deep/50 rounded-lg flex items-center justify-center flex-shrink-0">
                   <svg
-                    className="w-4 h-4 text-gray-400"
+                    className="w-4 h-4 text-lime-accent/70"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -214,9 +214,9 @@ export default async function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 bg-green-deep/50 rounded-lg flex items-center justify-center flex-shrink-0">
                   <svg
-                    className="w-4 h-4 text-gray-400"
+                    className="w-4 h-4 text-lime-accent/70"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -241,7 +241,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-gray-800">
+      <div className="border-t border-green-deep/50">
         <div className="container-custom py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-500">
             &copy; {new Date().getFullYear()} {clinicName}. All rights reserved.
@@ -258,6 +258,12 @@ export default async function Footer() {
               className="text-xs text-gray-500 hover:text-gray-300 transition-colors"
             >
               Terms of Service
+            </Link>
+            <Link
+              href="#"
+              className="text-xs text-gray-500 hover:text-gray-300 transition-colors"
+            >
+              Accessibility
             </Link>
           </div>
         </div>

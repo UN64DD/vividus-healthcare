@@ -12,6 +12,15 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-border: var(--border-color);
+  --color-lime-accent: var(--lime-accent);
+  --color-lime-dark: var(--lime-dark);
+  --color-green-forest: var(--green-forest);
+  --color-green-olive: var(--green-olive);
+  --color-green-sage: var(--green-sage);
+  --color-green-cream: var(--green-cream);
+  --color-green-mint: var(--green-mint);
+  --color-green-pale: var(--green-pale);
+  --color-green-deep: var(--green-deep);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
@@ -29,6 +38,17 @@
   --danger: #DC2626;
   --border-color: #E2E8F0;
   --card: #FFFFFF;
+  --lime-accent: #e6ff6d;
+  --lime-dark: #d4e635;
+
+  /* Old site green palette */
+  --green-forest: #467a35;
+  --green-olive: #556b2f;
+  --green-sage: #a3c6a8;
+  --green-cream: #f1f1eb;
+  --green-mint: #e8f5e9;
+  --green-pale: #f0f7f0;
+  --green-deep: #2d5016;
 }
 
 * {
@@ -107,6 +127,59 @@ body {
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  .badge-lime {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    background: rgba(230, 255, 109, 0.15);
+    color: var(--primary-dark);
+  }
+
+  .gradient-placeholder {
+    @apply rounded-3xl flex items-center justify-center;
+    background: linear-gradient(135deg, rgba(15,118,110,0.05), rgba(20,184,166,0.1));
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10;
+  }
+
+  .section-green-light {
+    background: linear-gradient(180deg, #f0f7f0 0%, #f8faf8 100%);
+  }
+
+  .section-green-cream {
+    background: linear-gradient(180deg, #f1f1eb 0%, #f8faf8 100%);
+  }
+
+  .section-green-mint {
+    background: linear-gradient(180deg, #e8f5e9 0%, #f8faf8 100%);
+  }
+
+  .card-green {
+    @apply bg-white rounded-2xl border border-green-sage/30 shadow-sm;
+    @apply hover:shadow-md hover:-translate-y-0.5;
+    @apply transition-all duration-300;
+  }
+
+  .icon-green {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+    background: linear-gradient(135deg, rgba(70, 122, 53, 0.1), rgba(163, 198, 168, 0.2));
+  }
+
+  .gradient-green {
+    background: linear-gradient(135deg, #467a35 0%, #0F766E 50%, #14B8A6 100%);
+  }
+
+  .gradient-green-dark {
+    background: linear-gradient(135deg, #2d5016 0%, #467a35 50%, #556b2f 100%);
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #467a35, #0F766E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
 
 @layer base {
@@ -120,6 +193,11 @@ body {
 
   a {
     @apply transition-colors duration-200;
+  }
+
+  /* Smooth scroll with offset for fixed header */
+  html {
+    scroll-padding-top: 5rem;
   }
 }
 

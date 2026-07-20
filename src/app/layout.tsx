@@ -16,10 +16,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vividus Healthcare | Professional Foot Care",
+  title: "Vividus Wellness | Walk Freely. Live Vividly.",
   description:
-    "Experience premium foot healthcare at Vividus Healthcare. Professional podiatric services, easy online booking, and compassionate care for your wellbeing.",
-  keywords: ["podiatry", "foot care", "healthcare", "clinic", "appointment"],
+    "Discover Vividus, a 3-in-1 recovery system combining acupuncture, physiotherapy, and orthotics for lasting healing beyond the clinic. Learn more today.",
+  keywords: [
+    "podiatry",
+    "foot care",
+    "biomechanics",
+    "gait analysis",
+    "custom orthotics",
+    "acupuncture",
+    "physiotherapy",
+    "recovery system",
+    "healthcare",
+    "appointment",
+  ],
 };
 
 export default function RootLayout({
@@ -30,8 +41,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-white focus:text-primary focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

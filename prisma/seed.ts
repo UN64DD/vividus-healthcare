@@ -74,28 +74,28 @@ async function main() {
 
   await prisma.setting.upsert({
     where: { key: "clinic_name" },
-    update: {},
-    create: { key: "clinic_name", value: "Vividus Health Care" },
+    update: { value: "Vividus Wellness" },
+    create: { key: "clinic_name", value: "Vividus Wellness" },
   });
 
   await prisma.setting.upsert({
     where: { key: "clinic_phone" },
-    update: {},
-    create: { key: "clinic_phone", value: "(555) 123-4567" },
+    update: { value: "+60 11-1062 2828" },
+    create: { key: "clinic_phone", value: "+60 11-1062 2828" },
   });
 
   await prisma.setting.upsert({
     where: { key: "clinic_email" },
-    update: {},
-    create: { key: "clinic_email", value: "info@vividus.com" },
+    update: { value: "vividuscustomerservice@gmail.com" },
+    create: { key: "clinic_email", value: "vividuscustomerservice@gmail.com" },
   });
 
   await prisma.setting.upsert({
     where: { key: "clinic_address" },
-    update: {},
+    update: { value: "6-0, Lorong Batu Nilam 3b, Bandar Bukit Tinggi 1, 41200 Klang, Selangor" },
     create: {
       key: "clinic_address",
-      value: "123 Health Avenue, Medical City, MC 12345",
+      value: "6-0, Lorong Batu Nilam 3b, Bandar Bukit Tinggi 1, 41200 Klang, Selangor",
     },
   });
 

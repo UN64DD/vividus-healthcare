@@ -285,7 +285,7 @@ export default function BookingForm({
                   value={form.phone}
                   onChange={handleChange}
                   required
-                  placeholder="(555) 123-4567"
+                  placeholder="+60 11-1062 2828"
                   className="input-field"
                 />
                 <p className="text-xs text-gray-500 mt-1">
