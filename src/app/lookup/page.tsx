@@ -20,19 +20,21 @@ export default function LookupPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <div className="text-center mb-8">
-        <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Find Your Appointment</h1>
-        <p className="text-gray-600">Enter your booking reference and phone number</p>
+      <div className="text-center mb-10">
+        <p className="mono-caption text-olive-branch mb-4">
+          [ My appointment ]
+        </p>
+        <h1 className="text-heading font-display text-ink mb-3">
+          Find Your Appointment
+        </h1>
+        <p className="text-body text-ink/70">
+          Enter your booking reference and phone number
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="card p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="card-until p-6 md:p-8 space-y-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block mono-caption text-ink mb-2">
             Booking Reference
           </label>
           <input
@@ -43,11 +45,11 @@ export default function LookupPage() {
               setError("");
             }}
             placeholder="e.g. VH-A1B2C3D4"
-            className="input-field font-mono"
+            className="input-until font-mono uppercase tracking-wider"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block mono-caption text-ink mb-2">
             Phone Number
           </label>
           <input
@@ -58,15 +60,17 @@ export default function LookupPage() {
               setError("");
             }}
             placeholder="+60 11-1062 2828"
-            className="input-field"
+            className="input-until"
           />
         </div>
 
         {error && (
-          <div className="p-3 bg-red-50 text-red-700 text-sm rounded-lg">{error}</div>
+          <div className="p-3 bg-red-50 text-red-700 text-body-sm border border-red-200 rounded-lg">
+            {error}
+          </div>
         )}
 
-        <button type="submit" className="btn-primary w-full">
+        <button type="submit" className="btn-pill w-full">
           Find Appointment
         </button>
       </form>

@@ -12,35 +12,21 @@ const trustItems = [
 
 export default function TrustStrip() {
   return (
-    <section className="py-6 section-green-light border-y border-green-sage/20">
-      <div className="container-custom">
+    <section className="bg-parchment">
+      <hr className="sunset-rule" />
+      <div className="container-until py-8">
         <AnimatedSection>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center">
             {trustItems.map((item, index) => (
-              <div
+              <span
                 key={item}
-                className="flex items-center gap-2 text-sm text-gray-600"
+                className="flex items-center gap-2 mono-caption text-ink/70"
               >
-                <svg
-                  className="w-4 h-4 text-green-forest flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className="font-medium">{item}</span>
+                <span>{item}</span>
                 {index < trustItems.length - 1 && (
-                  <span className="hidden sm:inline text-gray-300 ml-4">
-                    |
-                  </span>
+                  <span className="text-olive-branch mx-1">|</span>
                 )}
-              </div>
+              </span>
             ))}
           </div>
         </AnimatedSection>

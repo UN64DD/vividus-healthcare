@@ -15,11 +15,11 @@ type Appointment = {
   service: { name: string; duration: number; price: number | null };
 };
 
-const STATUS_STYLES: Record<string, string> = {
-  PENDING: "bg-amber-100 text-amber-800",
-  CONFIRMED: "bg-blue-100 text-blue-800",
-  COMPLETED: "bg-emerald-100 text-emerald-800",
-  CANCELLED: "bg-red-100 text-red-800",
+const STATUS_TEXT: Record<string, string> = {
+  PENDING: "text-olive-branch",
+  CONFIRMED: "text-olive-branch",
+  COMPLETED: "text-olive-branch",
+  CANCELLED: "text-ink/50",
 };
 
 function formatStatus(status: string) {
@@ -105,80 +105,86 @@ export default function AppointmentDetailClient({
   const minDate = new Date().toISOString().split("T")[0];
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-8 md:py-12">
-      <h1 className="text-2xl font-bold text-gray-900 text-center mb-6">Appointment Details</h1>
+    <div className="max-w-lg mx-auto px-4 py-16 md:py-20">
+      <div className="text-center mb-10">
+        <p className="mono-caption text-olive-branch mb-4">
+          [ Your appointment ]
+        </p>
+        <h1 className="text-heading font-display text-ink">
+          Appointment Details
+        </h1>
+      </div>
 
-      <div className="card p-6 space-y-4">
+      <div className="card-until p-6 md:p-10 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-gray-500">Booking Reference</p>
-            <p className="font-mono font-bold text-emerald-600 text-lg">{appointment.bookingRef}</p>
+            <p className="mono-caption text-ink/60 mb-1">Booking Reference</p>
+            <p className="font-mono font-medium text-ink text-lg tracking-widest">
+              {appointment.bookingRef}
+            </p>
           </div>
-          <span className={`badge ${STATUS_STYLES[appointment.status]}`}>
-            {formatStatus(appointment.status)}
+          <span className={`mono-caption ${STATUS_TEXT[appointment.status] || "text-ink/50"}`}>
+            [ {formatStatus(appointment.status)} ]
           </span>
         </div>
 
-        <div className="border-t border-gray-100 pt-4 space-y-3">
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500">Service</span>
-            <span className="font-medium text-gray-900">{appointment.service.name}</span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500">Date</span>
-            <span className="text-gray-900">
-              {new Date(appointment.date).toLocaleDateString("en-US", {
+        <div className="border-t border-ink/15 pt-5 space-y-3">
+          {[
+            { label: "Service", value: appointment.service.name },
+            {
+              label: "Date",
+              value: new Date(appointment.date).toLocaleDateString("en-US", {
                 weekday: "long",
                 year: "numeric",
                 month: "long",
                 day: "numeric",
-              })}
-            </span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500">Time</span>
-            <span className="text-gray-900">{formatTime(appointment.time)}</span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500">Duration</span>
-            <span className="text-gray-900">{appointment.service.duration} min</span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-500">Patient</span>
-            <span className="text-gray-900">
-              {appointment.patient.firstName} {appointment.patient.lastName}
-            </span>
-          </div>
-          {appointment.service.price != null && (
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Price</span>
-              <span className="text-gray-900">${appointment.service.price}</span>
+              }),
+            },
+            { label: "Time", value: formatTime(appointment.time) },
+            { label: "Duration", value: `${appointment.service.duration} min` },
+            {
+              label: "Patient",
+              value: `${appointment.patient.firstName} ${appointment.patient.lastName}`,
+            },
+            ...(appointment.service.price != null
+              ? [{ label: "Price", value: `$${appointment.service.price}` }]
+              : []),
+          ].map((row) => (
+            <div key={row.label} className="flex justify-between gap-6">
+              <span className="mono-caption text-ink/60">{row.label}</span>
+              <span className="text-body-sm font-medium text-ink text-right">
+                {row.value}
+              </span>
             </div>
-          )}
+          ))}
           {appointment.notes && (
-            <div className="pt-2 border-t border-gray-100">
-              <p className="text-sm text-gray-500 mb-1">Notes</p>
-              <p className="text-sm text-gray-700">{appointment.notes}</p>
+            <div className="pt-2 border-t border-ink/15">
+              <p className="mono-caption text-ink/60 mb-1">Notes</p>
+              <p className="text-body-sm text-ink/70">
+                {appointment.notes}
+              </p>
             </div>
           )}
         </div>
 
         {error && (
-          <div className="p-3 bg-red-50 text-red-700 text-sm rounded-lg">{error}</div>
+          <div className="p-3 bg-red-50 text-red-700 text-body-sm border border-red-200 rounded-lg">
+            {error}
+          </div>
         )}
 
         {canModify && (
-          <div className="border-t border-gray-100 pt-4 flex flex-col sm:flex-row gap-3">
+          <div className="border-t border-ink/15 pt-5 flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => setShowReschedule(!showReschedule)}
-              className="btn-secondary flex-1"
+              className="btn-pill-ghost flex-1"
             >
               Reschedule
             </button>
             <button
               onClick={handleCancel}
               disabled={actionLoading}
-              className="btn-danger flex-1"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink px-6 py-3 text-body-sm font-medium tracking-[-0.35px] text-ink hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-200 flex-1"
             >
               Cancel Appointment
             </button>
@@ -186,8 +192,10 @@ export default function AppointmentDetailClient({
         )}
 
         {showReschedule && (
-          <div className="border-t border-gray-100 pt-4 space-y-3">
-            <h3 className="font-medium text-gray-900">New Date & Time</h3>
+          <div className="border-t border-ink/15 pt-5 space-y-4">
+            <h3 className="text-subheading font-display text-ink">
+              New Date & Time
+            </h3>
             <input
               type="date"
               value={newDate}
@@ -196,7 +204,7 @@ export default function AppointmentDetailClient({
                 setNewDate(e.target.value);
                 setNewTime("");
               }}
-              className="input-field"
+              className="input-until"
             />
             {newDate && (
               <div className="grid grid-cols-3 gap-2">
@@ -207,7 +215,7 @@ export default function AppointmentDetailClient({
                   const dayHours = clinicHours?.[dayOfWeek];
                   if (!dayHours?.isOpen) {
                     return (
-                      <p className="col-span-3 text-sm text-gray-500">
+                      <p className="col-span-3 text-body-sm text-ink/60">
                         Clinic is closed on this day
                       </p>
                     );
@@ -219,7 +227,7 @@ export default function AppointmentDetailClient({
                   );
                   if (slots.length === 0) {
                     return (
-                      <p className="col-span-3 text-sm text-gray-500">
+                      <p className="col-span-3 text-body-sm text-ink/60">
                         No available time slots for this day
                       </p>
                     );
@@ -229,10 +237,10 @@ export default function AppointmentDetailClient({
                       key={slot}
                       type="button"
                       onClick={() => setNewTime(slot)}
-                      className={`px-2 py-1.5 text-xs rounded-lg border transition-colors ${
+                      className={`px-2 py-2 text-caption rounded-full border transition-colors ${
                         newTime === slot
-                          ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                          : "border-gray-200 hover:border-gray-300"
+                          ? "border-ink bg-ink text-paper"
+                          : "border-ink/30 hover:border-ink"
                       }`}
                     >
                       {formatTime(slot)}
@@ -245,7 +253,7 @@ export default function AppointmentDetailClient({
               <button
                 onClick={handleReschedule}
                 disabled={!newDate || !newTime || actionLoading}
-                className="btn-primary flex-1"
+                className="btn-pill flex-1"
               >
                 {actionLoading ? "Saving..." : "Confirm Reschedule"}
               </button>
@@ -255,7 +263,7 @@ export default function AppointmentDetailClient({
                   setNewDate("");
                   setNewTime("");
                 }}
-                className="btn-secondary"
+                className="btn-pill-ghost"
               >
                 Cancel
               </button>
@@ -264,8 +272,11 @@ export default function AppointmentDetailClient({
         )}
       </div>
 
-      <div className="text-center mt-6">
-        <button onClick={() => router.push("/lookup")} className="text-sm text-emerald-600 hover:text-emerald-700">
+      <div className="text-center mt-8">
+        <button
+          onClick={() => router.push("/lookup")}
+          className="mono-caption text-olive-branch hover:text-ink transition-colors"
+        >
           &larr; Look up another appointment
         </button>
       </div>

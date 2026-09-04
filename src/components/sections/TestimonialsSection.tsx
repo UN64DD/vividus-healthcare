@@ -53,8 +53,8 @@ export default function TestimonialsSection() {
     );
 
   return (
-    <section className="section-padding section-green-light">
-      <div className="container-custom">
+    <section className="section-until bg-parchment">
+      <div className="container-until">
         <SectionHeading
           badge="In Vividus You Are Not Alone"
           title="How The Recovery System Works"
@@ -70,74 +70,40 @@ export default function TestimonialsSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -50 }}
                 transition={{ duration: 0.3 }}
-                className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-green-sage/30"
+                className="card-until p-8 md:p-14"
               >
-                {/* Quote icon */}
-                <div className="mb-6">
+                <div className="flex items-start justify-between mb-8">
                   <svg
-                    className="w-10 h-10 text-green-forest/20"
+                    className="w-10 h-10 text-olive-branch/30"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                   </svg>
+                  <span className="label-olive">
+                    | {testimonials[current].condition} |
+                  </span>
                 </div>
 
-                {/* Rating */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: testimonials[current].rating }).map(
-                    (_, i) => (
-                      <svg
-                        key={i}
-                        className="w-5 h-5 text-yellow-400"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                    )
-                  )}
-                </div>
-
-                {/* Condition badge */}
-                <span className="inline-block px-3 py-1 bg-green-mint text-green-forest text-xs font-semibold rounded-full mb-4">
-                  {testimonials[current].condition}
-                </span>
-
-                {/* Quote */}
-                <p className="text-gray-700 text-lg leading-relaxed mb-8 italic">
+                <p className="text-subheading md:text-heading-sm font-display text-ink leading-snug mb-10">
                   &ldquo;{testimonials[current].content}&rdquo;
                 </p>
 
-                {/* Author */}
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 gradient-green rounded-full flex items-center justify-center text-white font-bold text-sm">
+                  <div className="w-12 h-12 rounded-full border border-ink bg-parchment flex items-center justify-center text-olive-branch mono-caption">
                     {testimonials[current].initials}
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">
+                    <p className="font-display font-medium text-ink">
                       {testimonials[current].name}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="mono-caption text-ink/60">
                       {testimonials[current].role}
                     </p>
                   </div>
-                  <div className="ml-auto">
-                    <span className="inline-flex items-center gap-1 text-xs text-green-forest font-medium">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                      Verified Patient
+                  <div className="ml-auto hidden sm:block">
+                    <span className="mono-caption text-olive-branch">
+                      [ verified patient ]
                     </span>
                   </div>
                 </div>
@@ -146,10 +112,10 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center justify-center gap-4 mt-8">
+          <div className="flex items-center justify-center gap-4 mt-10">
             <button
               onClick={prev}
-              className="w-10 h-10 rounded-xl bg-white border border-green-sage/30 flex items-center justify-center text-gray-600 hover:text-green-forest hover:border-green-forest/30 transition-all duration-200"
+              className="w-10 h-10 rounded-full border border-ink flex items-center justify-center text-ink hover:bg-ink hover:text-paper transition-all duration-200"
               aria-label="Previous testimonial"
             >
               <svg
@@ -161,7 +127,7 @@ export default function TestimonialsSection() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={1.5}
                   d="M15 19l-7-7 7-7"
                 />
               </svg>
@@ -173,8 +139,8 @@ export default function TestimonialsSection() {
                   onClick={() => setCurrent(i)}
                   className={`h-2.5 rounded-full transition-all duration-200 ${
                     i === current
-                      ? "bg-green-forest w-8"
-                      : "bg-green-sage/40 hover:bg-green-sage w-2.5"
+                      ? "bg-ink w-8"
+                      : "bg-ink/30 hover:bg-ink/50 w-2.5"
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
@@ -182,7 +148,7 @@ export default function TestimonialsSection() {
             </div>
             <button
               onClick={next}
-              className="w-10 h-10 rounded-xl bg-white border border-green-sage/30 flex items-center justify-center text-gray-600 hover:text-green-forest hover:border-green-forest/30 transition-all duration-200"
+              className="w-10 h-10 rounded-full border border-ink flex items-center justify-center text-ink hover:bg-ink hover:text-paper transition-all duration-200"
               aria-label="Next testimonial"
             >
               <svg
@@ -194,7 +160,7 @@ export default function TestimonialsSection() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={1.5}
                   d="M9 5l7 7-7 7"
                 />
               </svg>

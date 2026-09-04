@@ -12,29 +12,30 @@ const stats = [
 
 export default function StatsSection() {
   return (
-    <section className="relative -mt-12 z-20">
-      <div className="container-custom">
-        <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 p-8 md:p-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <AnimatedSection
-                key={stat.label}
-                delay={index * 0.1}
-                className="text-center"
-              >
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
-                  <AnimatedCounter
-                    target={stat.value}
-                    suffix={stat.suffix}
-                  />
+    <section className="relative z-20 py-16 md:py-24 bg-parchment">
+      <div className="container-until">
+        <AnimatedSection>
+          <div className="card-until px-8 py-10 md:px-12 md:py-12">
+            <p className="mono-caption text-olive-branch mb-8">
+              [ The numbers ]
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
+              {stats.map((stat, index) => (
+                <div key={stat.label} className="text-left">
+                  <div className="text-heading-lg md:text-heading font-display text-ink mb-2">
+                    <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <p className="mono-caption text-ink/60">
+                    {stat.label}
+                  </p>
+                  {index < stats.length - 1 && (
+                    <span className="sr-only">.</span>
+                  )}
                 </div>
-                <p className="text-sm text-gray-500 font-medium">
-                  {stat.label}
-                </p>
-              </AnimatedSection>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );

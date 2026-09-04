@@ -68,8 +68,8 @@ export default function FaqSection() {
       : faqData.filter((faq) => faq.category === activeCategory);
 
   return (
-    <section id="faq" className="section-padding section-green-cream">
-      <div className="container-custom">
+    <section id="faq" className="section-until bg-parchment">
+      <div className="container-until">
         <SectionHeading
           badge="FAQ"
           title="Frequently Asked Questions"
@@ -77,7 +77,7 @@ export default function FaqSection() {
         />
 
         {/* Category filters */}
-        <AnimatedSection className="flex flex-wrap justify-center gap-2 mb-8">
+        <AnimatedSection className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map((category) => (
             <button
               key={category}
@@ -85,10 +85,10 @@ export default function FaqSection() {
                 setActiveCategory(category);
                 setOpenFaq(null);
               }}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+              className={`px-5 py-2 rounded-full text-[14px] font-medium tracking-[-0.35px] border transition-all duration-200 ${
                 activeCategory === category
-                  ? "bg-green-forest text-white shadow-md shadow-green-forest/25"
-                  : "bg-white text-gray-600 hover:bg-green-mint border border-gray-100"
+                  ? "bg-ink text-paper border-ink"
+                  : "bg-transparent text-ink border-ink/40 hover:border-ink"
               }`}
             >
               {category}
@@ -108,7 +108,7 @@ export default function FaqSection() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2, delay: index * 0.05 }}
                 >
-                  <div className="bg-white rounded-2xl border border-green-sage/10 overflow-hidden hover:shadow-md transition-shadow duration-300">
+                  <div className="bg-paper border border-ink rounded-3xl overflow-hidden">
                     <button
                       onClick={() =>
                         setOpenFaq(openFaq === globalIndex ? null : globalIndex)
@@ -116,33 +116,21 @@ export default function FaqSection() {
                       className="w-full flex items-center justify-between p-6 text-left"
                       aria-expanded={openFaq === globalIndex}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="badge-lime text-[10px]">
-                          {faq.category}
+                      <div className="flex items-center gap-4">
+                        <span className="label-olive hidden sm:block">
+                          [{faq.category.toLowerCase()}]
                         </span>
-                        <span className="font-semibold text-gray-900 pr-4">
+                        <span className="font-display text-subheading text-ink pr-4">
                           {faq.question}
                         </span>
                       </div>
-                      <div
-                        className={`w-8 h-8 rounded-lg bg-green-mint flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${
-                          openFaq === globalIndex ? "rotate-180" : ""
+                      <span
+                        className={`mono-caption text-olive-branch flex-shrink-0 transition-transform duration-300 ${
+                          openFaq === globalIndex ? "rotate-45" : ""
                         }`}
                       >
-                        <svg
-                          className="w-4 h-4 text-green-forest"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </div>
+                        +
+                      </span>
                     </button>
                     <AnimatePresence>
                       {openFaq === globalIndex && (
@@ -153,7 +141,7 @@ export default function FaqSection() {
                           transition={{ duration: 0.3, ease: "easeInOut" }}
                         >
                           <div className="px-6 pb-6">
-                            <p className="text-gray-500 leading-relaxed">
+                            <p className="text-body text-ink/70 leading-relaxed border-t border-ink/15 pt-5">
                               {faq.answer}
                             </p>
                           </div>

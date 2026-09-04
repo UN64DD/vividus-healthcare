@@ -37,9 +37,9 @@ export default function HomePageClient({
     <div>
       <HeroSection />
       <StatsSection />
+      <TrustStrip />
       <ApproachSection />
       <JourneySection />
-      <TrustStrip />
       <ServicesSection services={services} />
       <AboutSection />
       <WhyChooseSection />

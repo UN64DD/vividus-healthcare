@@ -16,13 +16,6 @@ const navLinks = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (menuOpen) {
@@ -37,38 +30,33 @@ export default function Header() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-xl shadow-sm border-b border-gray-100"
-            : "bg-green-deep/90 backdrop-blur-sm"
-        }`}
-      >
-        <div className="container-custom">
-          <div className="flex items-center justify-between h-18 md:h-20">
-            <Link href="/" className="flex items-center group">
-              <Image
-                src="/images/vividus-logo.jpg"
-                alt="Vividus Wellness"
-                width={140}
-                height={40}
-                className={`h-10 w-auto transition-all duration-300 ${
-                  scrolled ? "" : ""
-                }`}
-                priority
-              />
-            </Link>
+      <header className="sticky top-0 z-50 bg-parchment border-b border-ink">
+        <div className="container-until">
+          <div className="flex items-center justify-between h-16 md:h-18">
+            <div className="flex items-center gap-3">
+              <Link href="/" className="flex items-center group">
+                <Image
+                  src="/images/vividus-logo.jpg"
+                  alt="Vividus Wellness"
+                  width={140}
+                  height={40}
+                  className="h-8 w-auto"
+                  priority
+                />
+              </Link>
+              <div className="hidden md:flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-1.5 h-1.5 rounded-full bg-ink" />
+                <span className="w-1.5 h-1.5 rounded-full bg-ink" />
+                <span className="w-1.5 h-1.5 rounded-full bg-ink" />
+              </div>
+            </div>
 
             <nav className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                    scrolled
-                      ? "text-gray-600 hover:text-primary hover:bg-primary/5"
-                      : "text-white/90 hover:text-white hover:bg-white/10"
-                  }`}
+                  className="px-4 py-2 text-body-sm text-ink font-text hover:text-olive-branch transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -78,17 +66,13 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <Link
                 href="/lookup"
-                className={`px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 ${
-                  scrolled
-                    ? "text-gray-600 hover:text-primary"
-                    : "text-white/90 hover:text-white"
-                }`}
+                className="px-4 py-2 text-body-sm text-ink hover:text-olive-branch transition-colors"
               >
                 My Appointment
               </Link>
               <Link
                 href="/book"
-                className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/25 transition-all duration-200"
+                className="btn-pill"
               >
                 Book Assessment
               </Link>
@@ -96,11 +80,7 @@ export default function Header() {
 
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className={`lg:hidden p-2 rounded-xl transition-colors duration-200 ${
-                scrolled
-                  ? "text-gray-700 hover:bg-gray-100"
-                  : "text-white hover:bg-white/10"
-              }`}
+              className="lg:hidden p-2 text-ink hover:bg-ink/5 rounded-full transition-colors duration-200"
               aria-label="Toggle menu"
             >
               <svg
@@ -137,7 +117,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
             onClick={() => setMenuOpen(false)}
           />
         )}
@@ -150,9 +130,9 @@ export default function Header() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white shadow-2xl lg:hidden"
+            className="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[85vw] bg-parchment border-l border-ink lg:hidden"
           >
-            <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <div className="flex items-center justify-between p-6 border-b border-ink">
               <Link
                 href="/"
                 className="flex items-center"
@@ -163,12 +143,12 @@ export default function Header() {
                   alt="Vividus Wellness"
                   width={120}
                   height={36}
-                  className="h-9 w-auto"
+                  className="h-8 w-auto"
                 />
               </Link>
               <button
                 onClick={() => setMenuOpen(false)}
-                className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-colors"
+                className="p-2 text-ink hover:bg-ink/5 rounded-full transition-colors"
                 aria-label="Close menu"
               >
                 <svg
@@ -187,7 +167,7 @@ export default function Header() {
               </button>
             </div>
 
-            <nav className="p-6 space-y-1">
+            <nav className="p-6 space-y-2">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -197,7 +177,7 @@ export default function Header() {
                 >
                   <Link
                     href={link.href}
-                    className="block px-4 py-3 text-gray-700 font-medium rounded-xl hover:bg-primary/5 hover:text-primary transition-all duration-200"
+                    className="block px-4 py-3 text-body text-ink hover:text-olive-branch transition-colors"
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
@@ -211,7 +191,7 @@ export default function Header() {
               >
                 <Link
                   href="/lookup"
-                  className="block px-4 py-3 text-gray-700 font-medium rounded-xl hover:bg-primary/5 hover:text-primary transition-all duration-200"
+                  className="block px-4 py-3 text-body text-ink hover:text-olive-branch transition-colors"
                   onClick={() => setMenuOpen(false)}
                 >
                   My Appointment
@@ -219,10 +199,10 @@ export default function Header() {
               </motion.div>
             </nav>
 
-            <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-100 bg-gray-50/50">
+            <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-ink">
               <Link
                 href="/book"
-                className="block w-full text-center px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/25 transition-all duration-200"
+                className="btn-pill block w-full text-center"
                 onClick={() => setMenuOpen(false)}
               >
                 Book Assessment

@@ -23,27 +23,25 @@ export default function SectionHeading({
     >
       {badge && (
         <span
-          className={`inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase mb-4 ${
-            light
-              ? "bg-white/10 text-white/80"
-              : "bg-primary/10 text-primary"
+          className={`mono-caption mb-4 block ${
+            light ? "text-white/80" : "text-olive-branch"
           }`}
         >
-          {badge}
+          [ {badge.toLowerCase()} ]
         </span>
       )}
       <h2
-        className={`text-3xl md:text-4xl font-bold mb-4 ${
-          light ? "text-white" : "text-gray-900"
+        className={`text-heading font-display mb-4 ${
+          light ? "text-paper" : "text-ink"
         }`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`text-lg max-w-2xl leading-relaxed ${
+          className={`text-body max-w-2xl ${
             align === "center" ? "mx-auto" : ""
-          } ${light ? "text-white/70" : "text-gray-500"}`}
+          } ${light ? "text-white/70" : "text-ink/70"}`}
         >
           {subtitle}
         </p>

@@ -122,29 +122,34 @@ export default function BookingForm({
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 md:py-12">
-      <div className="text-center mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Book an Appointment</h1>
-        <p className="text-gray-600">Follow the steps below to schedule your visit</p>
+    <div className="max-w-2xl mx-auto px-4 py-16 md:py-20">
+      <div className="text-center mb-10">
+        <p className="mono-caption text-olive-branch mb-4">
+          [ Book an appointment ]
+        </p>
+        <h1 className="text-heading font-display text-ink mb-3">
+          Schedule Your Visit
+        </h1>
+        <p className="text-body text-ink/70">
+          Follow the steps below to schedule your assessment.
+        </p>
       </div>
 
-      <div className="flex items-center justify-center mb-8">
+      <div className="flex items-center justify-center mb-10">
         {[1, 2, 3].map((s) => (
           <div key={s} className="flex items-center">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center mono-caption ${
                 step >= s
-                  ? "bg-emerald-600 text-white"
-                  : "bg-gray-200 text-gray-500"
+                  ? "bg-ink text-paper"
+                  : "bg-paper text-ink/40 border border-ink/30"
               }`}
             >
               {s}
             </div>
             {s < 3 && (
               <div
-                className={`w-12 h-0.5 ${
-                  step > s ? "bg-emerald-600" : "bg-gray-200"
-                }`}
+                className={`w-12 h-px ${step > s ? "bg-ink" : "bg-ink/20"}`}
               />
             )}
           </div>
@@ -152,28 +157,31 @@ export default function BookingForm({
       </div>
 
       {services.length === 0 ? (
-        <div className="card p-8 text-center">
-          <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-2">No Services Available</h2>
-          <p className="text-gray-600">There are no services available for booking at this time. Please contact the clinic directly.</p>
+        <div className="card-until p-10 text-center">
+          <p className="mono-caption text-olive-branch mb-4">[ Unavailable ]</p>
+          <h2 className="text-subheading font-display text-ink mb-2">
+            No Services Available
+          </h2>
+          <p className="text-body text-ink/70">
+            There are no services available for booking at this time. Please
+            contact the clinic directly.
+          </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="card p-6 md:p-8">
+        <form onSubmit={handleSubmit} className="card-until p-6 md:p-10">
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Select Service</h2>
+              <h2 className="text-subheading font-display text-ink mb-5">
+                Select Service
+              </h2>
               <div className="space-y-3">
                 {services.map((service) => (
                   <label
                     key={service.id}
-                    className={`flex items-start gap-3 p-4 rounded-lg border-2 cursor-pointer transition-colors ${
+                    className={`flex items-start gap-4 p-5 rounded-2xl border cursor-pointer transition-colors ${
                       form.serviceId === service.id
-                        ? "border-emerald-500 bg-emerald-50"
-                        : "border-gray-200 hover:border-gray-300"
+                        ? "border-ink bg-parchment"
+                        : "border-ink/20 hover:border-ink/60"
                     }`}
                   >
                     <input
@@ -182,14 +190,18 @@ export default function BookingForm({
                       value={service.id}
                       checked={form.serviceId === service.id}
                       onChange={handleChange}
-                      className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+                      className="mt-1 accent-olive-branch"
                     />
                     <div className="flex-1">
-                      <div className="font-medium text-gray-900">{service.name}</div>
+                      <div className="text-subheading font-display text-ink">
+                        {service.name}
+                      </div>
                       {service.description && (
-                        <div className="text-sm text-gray-500 mt-0.5">{service.description}</div>
+                        <div className="text-body-sm text-ink/70 mt-1">
+                          {service.description}
+                        </div>
                       )}
-                      <div className="flex gap-4 mt-1 text-sm text-gray-600">
+                      <div className="flex gap-4 mt-2 mono-caption text-olive-branch">
                         <span>{service.duration} min</span>
                         {service.price != null && <span>${service.price}</span>}
                       </div>
@@ -201,26 +213,32 @@ export default function BookingForm({
           )}
 
           {step === 2 && (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Select Date & Time</h2>
+            <div className="space-y-5">
+              <h2 className="text-subheading font-display text-ink mb-5">
+                Select Date & Time
+              </h2>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                <label className="block mono-caption text-ink mb-2">Date</label>
                 <input
                   type="date"
                   name="date"
                   value={form.date}
                   min={minDate}
                   onChange={handleChange}
-                  className="input-field"
+                  className="input-until"
                 />
               </div>
               {form.date && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                  <label className="block mono-caption text-ink mb-2">Time</label>
                   {!dayHours?.isOpen ? (
-                    <p className="text-sm text-amber-600">Clinic is closed on this day</p>
+                    <p className="text-body-sm text-olive-branch">
+                      Clinic is closed on this day
+                    </p>
                   ) : timeSlots.length === 0 ? (
-                    <p className="text-sm text-amber-600">No available time slots</p>
+                    <p className="text-body-sm text-olive-branch">
+                      No available time slots
+                    </p>
                   ) : (
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                       {timeSlots.map((slot) => (
@@ -228,10 +246,10 @@ export default function BookingForm({
                           key={slot}
                           type="button"
                           onClick={() => setForm((prev) => ({ ...prev, time: slot }))}
-                          className={`px-3 py-2 text-sm rounded-lg border-2 transition-colors ${
+                          className={`px-3 py-2 text-body-sm rounded-full border transition-colors ${
                             form.time === slot
-                              ? "border-emerald-500 bg-emerald-50 text-emerald-700 font-medium"
-                              : "border-gray-200 hover:border-gray-300 text-gray-700"
+                              ? "border-ink bg-ink text-paper"
+                              : "border-ink/30 hover:border-ink text-ink"
                           }`}
                         >
                           {formatSlotTime(slot)}
@@ -245,12 +263,14 @@ export default function BookingForm({
           )}
 
           {step === 3 && (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Your Information</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-5">
+              <h2 className="text-subheading font-display text-ink mb-5">
+                Your Information
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    First Name <span className="text-red-500">*</span>
+                  <label className="block mono-caption text-ink mb-2">
+                    First Name <span className="text-ink/40">*</span>
                   </label>
                   <input
                     type="text"
@@ -258,12 +278,12 @@ export default function BookingForm({
                     value={form.firstName}
                     onChange={handleChange}
                     required
-                    className="input-field"
+                    className="input-until"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Last Name <span className="text-red-500">*</span>
+                  <label className="block mono-caption text-ink mb-2">
+                    Last Name <span className="text-ink/40">*</span>
                   </label>
                   <input
                     type="text"
@@ -271,13 +291,13 @@ export default function BookingForm({
                     value={form.lastName}
                     onChange={handleChange}
                     required
-                    className="input-field"
+                    className="input-until"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Phone Number <span className="text-red-500">*</span>
+                <label className="block mono-caption text-ink mb-2">
+                  Phone Number <span className="text-ink/40">*</span>
                 </label>
                 <input
                   type="tel"
@@ -286,47 +306,49 @@ export default function BookingForm({
                   onChange={handleChange}
                   required
                   placeholder="+60 11-1062 2828"
-                  className="input-field"
+                  className="input-until"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-caption text-ink/60 mt-2">
                   Use this number to look up your appointment later
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label className="block mono-caption text-ink mb-2">Email</label>
                 <input
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  className="input-field"
+                  className="input-until"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                <label className="block mono-caption text-ink mb-2">Address</label>
                 <input
                   type="text"
                   name="address"
                   value={form.address}
                   onChange={handleChange}
-                  className="input-field"
+                  className="input-until"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                <label className="block mono-caption text-ink mb-2">Notes</label>
                 <textarea
                   name="notes"
                   value={form.notes}
                   onChange={handleChange}
                   rows={3}
-                  className="input-field"
+                  className="input-until"
                   placeholder="Any special requirements or information..."
                 />
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-4 mt-4">
-                <h3 className="text-sm font-medium text-gray-700 mb-2">Booking Summary</h3>
-                <div className="space-y-1 text-sm text-gray-600">
+              <div className="bg-parchment border border-ink rounded-2xl p-5 mt-2">
+                <p className="mono-caption text-olive-branch mb-3">
+                  [ Booking summary ]
+                </p>
+                <div className="space-y-1.5 text-body-sm text-ink/70">
                   <p>Service: {selectedService?.name}</p>
                   <p>Date: {selectedDate?.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p>
                   <p>
@@ -339,22 +361,24 @@ export default function BookingForm({
           )}
 
           {error && (
-            <div className="mt-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg">{error}</div>
+            <div className="mt-5 p-3 bg-red-50 text-red-700 text-body-sm border border-red-200 rounded-lg">
+              {error}
+            </div>
           )}
 
-          <div className="flex justify-between mt-6 pt-4 border-t border-gray-100">
+          <div className="flex justify-between mt-8 pt-6 border-t border-ink/15">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
-                className="btn-secondary"
+                className="btn-pill-ghost"
               >
                 Back
               </button>
             ) : (
               <div />
             )}
-            <button type="submit" disabled={submitting} className="btn-primary">
+            <button type="submit" disabled={submitting} className="btn-pill">
               {submitting
                 ? "Booking..."
                 : step === 3

@@ -25,6 +25,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* ─── until — warm parchment design system ─────────────────────────── */
+
+@theme {
+  /* Colors */
+  --color-parchment: #f7f3ec;
+  --color-ink: #121212;
+  --color-paper: #ffffff;
+  --color-mist: #bebebe;
+  --color-olive-branch: #6c853b;
+  --color-bone: #121c0f;
+
+  /* Typography — Font Families */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-text: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Shadow System */
+  --shadow-subtle: rgba(255, 255, 255, 0.1) 0px -1px 2px 0px inset, rgba(255, 255, 255, 0.1) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.1) 0px 0px 2px 0px, rgba(0, 0, 0, 0.05) 0px 3px 17px 0px;
+  --shadow-xl: rgba(0, 0, 0, 0.043) 0px 7.5px 30px 0px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset;
+}
+
 :root {
   --background: #F8FAFC;
   --foreground: #0F172A;
@@ -61,14 +81,15 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background: var(--color-parchment, #f7f3ec);
+  color: var(--color-ink, #121212);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
-  background-color: rgba(15, 118, 110, 0.15);
-  color: var(--foreground);
+  background-color: rgba(108, 133, 59, 0.25);
+  color: var(--color-ink, #121212);
 }
 
 @layer utilities {
@@ -180,11 +201,183 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* ─── until — type scale ─────────────────────────────────────────── */
+
+  .text-hero {
+    font-size: clamp(42px, 6.2vw, 69px);
+    line-height: 0.9;
+    letter-spacing: -0.037em;
+  }
+
+  .text-heading-lg {
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .text-heading {
+    font-size: clamp(30px, 3.8vw, 39px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .text-heading-sm {
+    font-size: clamp(26px, 3.2vw, 32px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .text-subheading {
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .text-body {
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.009em;
+  }
+
+  .text-body-sm {
+    font-size: 14px;
+    line-height: 1.43;
+    letter-spacing: -0.025em;
+  }
+
+  .text-caption {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+
+  .mono-caption {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.7px;
+  }
+
+  /* ─── until — layout ─────────────────────────────────────────────── */
+
+  .container-until {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-until {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section-until {
+    padding-block: clamp(3.5rem, 9vw, 6rem);
+  }
+
+  /* ─── until — components ─────────────────────────────────────────── */
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid #121212;
+    background: #ffffff;
+    color: #121212;
+    padding: 0.75rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.35px;
+    line-height: 1;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-pill:hover {
+    background: #f7f3ec;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 3px 17px 0px;
+  }
+
+  .btn-pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-pill-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid #121212;
+    background: transparent;
+    color: #121212;
+    padding: 0.75rem 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.35px;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-pill-ghost:hover {
+    background: rgba(18, 18, 18, 0.06);
+  }
+
+  .card-until {
+    border-radius: 32px;
+    border: 1px solid #121212;
+    background: #ffffff;
+  }
+
+  .label-olive {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.7px;
+    color: #6c853b;
+  }
+
+  .input-until {
+    width: 100%;
+    border: 1px solid #121212;
+    border-radius: 6px;
+    background: transparent;
+    color: #121212;
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    letter-spacing: -0.35px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-until::placeholder {
+    color: #bebebe;
+  }
+
+  .input-until:focus {
+    outline: none;
+    border-color: #6c853b;
+    box-shadow: 0 0 0 2px rgba(108, 133, 59, 0.2);
+  }
+
+  /* Decorative sunset accent rule — rare typographic ornament */
+  .sunset-rule {
+    height: 2px;
+    border: 0;
+    background: linear-gradient(90deg, rgb(203, 53, 15) 0%, rgb(244, 224, 155) 50%, rgb(171, 193, 227) 100%);
+  }
 }
 
 @layer base {
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   p {
